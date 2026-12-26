@@ -11,14 +11,14 @@ pnpm dev          # 本地运行（浏览器打开输出地址）
 pnpm build        # 生产构建（前置 tsc --noEmit 全量类型检查）
 pnpm test         # Vitest 单测（units/clock/missions/UI 状态机）
 pnpm typecheck    # 仅类型检查
-pnpm smoke        # 无头冒烟 e2e（六层逐层进入断言 + 游戏 UI 流断言）
+pnpm smoke        # 上游 agent-browser 无头冒烟 e2e（六层逐层进入断言 + 游戏 UI 流断言）
 ```
 
 部署在域名子路径（如 `example.com/roam/`）时，构建加 `VITE_BASE` 环境变量：
 `VITE_BASE=/roam/ pnpm build`（值需带首尾斜杠）；默认按根路径 `/` 构建。
 
 技术栈（标准 web 游戏栈）：TypeScript 5（strict 全量）· three.js ·
-Vite · Vitest（单测）+ agent-browser（e2e）· WebAudio（程序化音效）。
+Vite · Vitest（单测）+ 上游 agent-browser（e2e）· WebAudio（程序化音效）。
 核心领域类型集中在 `src/types.ts`，UI 覆盖层状态机见
 `src/core/game-state.ts`。帧率上限 60fps（rAF 门控，跳帧不改模拟
 节奏；高刷屏不白烧 GPU）。

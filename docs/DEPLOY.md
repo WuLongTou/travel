@@ -6,7 +6,7 @@
 
 ```bash
 ./scripts/deploy.sh                  # 门禁＋构建，不推送
-./scripts/deploy.sh --smoke          # 追加无头冒烟 e2e（需 agent-browser）
+./scripts/deploy.sh --smoke          # 追加无头冒烟 e2e（需上游 agent-browser CLI）
 SERVER=<ssh-host> REMOTE_DIR=<服务器 dist 目录> \
   ./scripts/deploy.sh --push         # 构建后 rsync 推送
 ```

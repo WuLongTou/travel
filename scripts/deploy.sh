@@ -5,7 +5,7 @@
 #
 # 用法（仓库根目录）：
 #   ./scripts/deploy.sh                  # 仅本地：门禁＋构建，产物在 dist/
-#   ./scripts/deploy.sh --smoke          # 追加无头冒烟 e2e（需 agent-browser）
+#   ./scripts/deploy.sh --smoke          # 追加无头冒烟 e2e（需上游 agent-browser CLI）
 #   SERVER=workwork-server REMOTE_DIR=/home/workuser/travel \
 #     ./scripts/deploy.sh --push         # 构建后 rsync 推送 dist/ 到服务器
 #
