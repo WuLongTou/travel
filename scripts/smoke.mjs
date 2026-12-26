@@ -1,13 +1,13 @@
 // 无头冒烟测试：真浏览器加载页面 → 逐层构建断言 → 页面错误检查。
-// 依赖：vite dev server（本脚本自启）+ agent-browser CLI。
+// 依赖：vite dev server（本脚本自启）+ 上游 agent-browser CLI（无自建 wrapper）。
 // 用法：pnpm smoke
 import { spawn, execFileSync } from 'node:child_process';
 
 const PORT = 5178;
 const URL = `http://localhost:${PORT}/`;
-// session 名固定（反复运行复用同一实例，不要用 process.pid 每次新建浏览器；
-// 结束时 close 清理）。浏览器二进制由本机 agent-browser 全局配置决定。
-const SESSION = 'travel-smoke';
+// 每次运行使用独立 session，结束后在 finally 中只关闭本次实例。
+// 浏览器使用上游 CLI 自带/管理的独立实例，不连接日常 Chrome。
+const SESSION = `travel-smoke-${process.pid}`;
 const LAYERS = ['solar', 'stellar', 'galaxy', 'local', 'super', 'cosmos'];
 
 let vite;
